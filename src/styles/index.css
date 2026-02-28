@@ -1,0 +1,310 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* Production-Grade Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(20, 184, 166, 0.6);
+  }
+}
+
+@layer components {
+  /* Animation Classes */
+  .animate-fade-in {
+    animation: fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite linear;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s infinite ease-in-out;
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 2s infinite ease-in-out;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s infinite ease-in-out;
+  }
+
+  /* Staggered Animations */
+  .animate-stagger-1 {
+    animation-delay: 0.1s;
+  }
+
+  .animate-stagger-2 {
+    animation-delay: 0.2s;
+  }
+
+  .animate-stagger-3 {
+    animation-delay: 0.3s;
+  }
+
+  .animate-stagger-4 {
+    animation-delay: 0.4s;
+  }
+
+  /* Skeleton loader shimmer background */
+  .skeleton-shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0.1) 40%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  /* Premium Glassmorphism */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Smooth button transitions */
+  .btn-smooth {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Card elevation on hover */
+  .card-hover-lift {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Premium focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/50 focus:border-[#14B8A6];
+    transition: all 0.2s ease-out;
+  }
+
+  /* Floating label input */
+  .floating-input {
+    @apply relative;
+  }
+
+  .floating-input input:focus ~ label,
+  .floating-input input:not(:placeholder-shown) ~ label {
+    @apply text-xs -translate-y-6 text-[#14B8A6];
+  }
+
+  .floating-input label {
+    @apply absolute left-4 top-3 text-[#9CA3AF] transition-all duration-200 pointer-events-none;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#14B8A6] to-[#10B981];
+  }
+
+  /* Underline animation on hover */
+  .underline-animate {
+    @apply relative;
+  }
+
+  .underline-animate::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#14B8A6] to-[#10B981] rounded-full;
+    width: 0;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .underline-animate:hover::after {
+    width: 100%;
+  }
+
+  /* Glow effect - using default opacity transitions */
+  .glow-effect {
+    @apply opacity-50 hover:opacity-80 transition-opacity duration-300;
+  }
+
+  /* Smooth page transitions - removed custom animations */
+  .page-enter {
+    @apply transition-opacity duration-500;
+  }
+
+  .page-exit {
+    @apply transition-opacity duration-300;
+  }
+
+  /* Button group animations */
+  .button-group-item {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .button-group-item:hover {
+    @apply transform scale-105;
+  }
+
+  .button-group-item:active {
+    @apply scale-95;
+  }
+
+  /* Smooth text color transitions */
+  .text-transition {
+    @apply transition-colors duration-300 ease-out;
+  }
+
+  /* Smooth background transitions */
+  .bg-transition {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Smooth border transitions */
+  .border-transition {
+    @apply transition-colors duration-300 ease-out;
+  }
+
+  /* Smooth shadow transitions */
+  .shadow-transition {
+    @apply transition-shadow duration-300 ease-out;
+  }
+
+  /* Staggered visibility using Tailwind defaults */
+  .stagger-item {
+    @apply opacity-0;
+  }
+
+  /* Smooth color transitions for interactive elements */
+  button, a, input {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  /* Smooth transform transitions for hover effects */
+  [class*="hover:scale"], [class*="hover:-translate"] {
+    @apply transition-transform duration-300 ease-out;
+  }
+}
+
+/* Toast Animations */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progress-bar {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-progress-bar {
+  animation: progress-bar 5s linear forwards;
+}
+
